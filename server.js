@@ -1,5 +1,5 @@
-import express from "express"
-import princesas from "./src/data/princesas.js"
+import express from "express";
+import princesas from "./src/data/princesas.js";
 
 const serverPort = 3001;
 const app = express().use(express.json());
@@ -29,7 +29,7 @@ app.get('/', (req, res) => {
 // criação da rota Princesas
 app.get("/princesas", (req,res) =>{
     res.json(princesas);
-})
+});
 
 // criação da rota id
 app.get("/princesas/id/:id", (req,res) =>{
@@ -51,7 +51,7 @@ app.get("/princesas/nome/:nome", (req,res) =>{
     let nome = req.params.nome.toLowerCase();
     const princesasEncontradas = princesas.filter (p => p.nome.toLowerCase().includes(nome));
     if(princesasEncontradas.length > 0){
-        res.status(200).json(princesasEncontradas)
+        res.status(200).json(princesasEncontradas);
     } else {
         res.status(404).json({
             mensagem: "Nome de princesa não encontrado!"
@@ -63,27 +63,27 @@ app.get("/princesas/nome/:nome", (req,res) =>{
 
 app.get("/princesas/reino/:reino", (req,res) =>{
     let reino = req.params.reino;
-    const princesaReino = princesas.filter(p => p.reino.toLowerCase().includes(reino))
+    const princesaReino = princesas.filter(p => p.reino.toLowerCase().includes(reino));
     if(princesaReino.length > 0){
-        res.status(200).json(princesaReino)        
+        res.status(200).json(princesaReino);
     } else {
         res.status(404).json({
             mensagem: "Reino de princesa não encontrado"
-        })
+        });
     }
-})
+});
 
 // rota das princesas ativas 
 app.get("/princesas/ativas/nao", (req, res) => {
-  const resultado = princesas.filter(b => !b.ativa)
+  const resultado = princesas.filter(b => !b.ativa);
   if(resultado) {
-    res.status(200).json(resultado)
+    res.status(200).json(resultado);
   } else {
     res.status(404) ({
       mensagem: "Nenhum princesas encontrado!"
     })
   }
-})
+});
 
 
 // iniciar servidor
